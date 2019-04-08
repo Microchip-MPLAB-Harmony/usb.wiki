@@ -3,7 +3,7 @@
 ## Overview
 The purpose of this tutorial is to show you how to create an MPLAB® Harmony 3 project that enumerates as a USB CDC Device. The application demonstrates two-way communication between the USB Device and the USB Host PC. 
 
-This tutorial focuses on using the MPLAB® Harmony USB Device stack and CDC Function driver in your application.
+This tutorial focuses on using the interoperable MPLAB® Harmony USB Device stack and CDC Function driver in your application.
 
 ## Software Setup
 
@@ -14,18 +14,18 @@ The instructions in this tutorial assume that you have already installed followi
 * [MPLAB® Harmony](https://www.microchip.com/mplab/mplab-harmony)
 
 ## Hardware Setup
- The following tools can be used to program and debug the application on target hardware. 
+ The following tools are available to program and debug the application on the target hardware. 
  * [MPLAB® ICD4]( https://www.microchip.com/DevelopmentTools/ProductDetails/DV164045) + ICD4/PICKIT 4 Target Adapter Board using JTAG interface.
  * Embedded Debugger ([EDBG](http://ww1.microchip.com/downloads/en/devicedoc/atmel-42096-microcontrollers-embedded-debugger_user-guide.pdf)).
  
-The following development boards can be used to develop USB applications for the respective device families. Instruction in guide are applicable to any of these developement boards. Hardware settings are board dependant and may vary between boards.
+The following development boards can be used to develop USB applications for the respective device families. Instructions in this guide are applicable to any of these developement boards. Hardware settings are board dependant and may vary between boards.
  * [SAME70 Xplained Ultra](https://www.microchip.com/DevelopmentTools/ProductDetails/PartNO/DM320113)
  * [SAMD21 Xplained PRO](https://www.microchip.com/DevelopmentTools/ProductDetails/ATSAMD21-XPRO)
  * [SAME54 Xplained PRO](https://www.microchip.com/developmenttools/ProductDetails/ATSAME54-XPRO)
  * [PIC32MZ Embedded Connectivity with FPU (EF) Starter Kit](https://www.microchip.com/Developmenttools/ProductDetails/DM320007)
  * [PIC32MZ Embedded Graphics with Stacked DRAM (DA) Starter Kit](https://www.microchip.com/DevelopmentTools/ProductDetails/DM320010-C)
 
- Refer following section in the USB help document for Configuring the Hardware for this application.  
+ Refer to the following section in the USB Help document to configure the Hardware for this application.  
 * [Configuring the Hardware](https://microchip-mplab-harmony.github.io/usb/00011.html)
  
 ## Creating a new project
@@ -34,20 +34,20 @@ The following development boards can be used to develop USB applications for the
  1. Create a New Project by clicking the New Project icon ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/btn_new_project.png) or by selecting File > **New Project**.
  1. In the New Project window select 32-Bit MPLAB® Harmony 3 Project and click **Next**
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step1.png)   
- **Note:** MPLAB® Harmony 3 Project will not be displayed if the MPLAB® Harmony 3 Configurator plug-in is not installed. It has to be installed before continuing with these steps.
+ **Note:** MPLAB® Harmony 3 Project option will be displayed only if the MPLAB® Harmony 3 Configurator plug-in is installed. This plug-in must be installed before performing the rest of these steps.
  1. Enter the path to the folder in which the MPLAB Harmony 3 packages are downloaded, in the Framework Path.
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step2.png)
  1. In the Project Setting dialog window, fill in or select the information needed as follows:
     * Location: Create a "cdc_com_port_single" folder in the location of your choice.
     * Folder: Project Folder name i.e. “sam_e70_xult”.
     * Name: Project Name i.e. “cdc_com_port_single_sam_e70_xult”.
-    * Path: Selecting the above fields auto populates the "Path".
+    * Path: Selecting the above fields automatically populates the "Path".
     * Click **Next**.
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step3.png)
   1. In the Configuration Settings dialog window, fill in or select the information needed as follows:
-     * Target Device: Use the below table to chose the target device part number based on the demo board that you are using.
+     * Target Device: Use the below table to chose the target device part number based on the development board that you are using.
 
-       | Target Board| Traget Device                                                |
+       | Target Board| Target Device                                                |
        |-------------|------------------------------------------------------------|
        | SAME70 Xplained Ultra       | ATSAME70Q21B            |
        | SAMV71 Xplained Ultra     | ATSAMV71Q21B                            |
@@ -56,33 +56,35 @@ The following development boards can be used to develop USB applications for the
        | PIC32MZ Embedded Connectivity with FPU (EF) Starter Kit | PIC32MZ2048EFH144                               |
        | PIC32MZ Embedded Graphics with Stacked DRAM (DA) Starter Kit (Crypto) | PIC32MZ2064DAS169                      |
 
-      * Click **Finish**  
+      * Click **Finish**.
  ![Microchip Technology](images/Create-your-first-usb-host-msd-application/create_project_mplabx_device_selection.png)
- 1. When Harmony 3 project is created for the first time, "Window Manager Selection Dialog" appears. The user can select "Standalone" or "Native" depending upon the preference. "Standalone" opens the MHC in a seperate window. "Native" opens MHC as a window within MPLAB® X IDE.
+ 1. The "Window Manager Selection Dialog" will appear when a Harmony 3 project is created for the first time. The "Standalone" or "Native" options are available  for selection depending upon preference. Selecting "Standalone" option opens the MHC in a seperate window. Selecting "Native" option opens the MHC as a window within the MPLAB® X IDE.
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step5.png)
- 1. When the Configuration Database Setup dialog appears, click "Launch" as shown below to open MPLAB® Harmony Configurator plugin.   
+ 1. When the Configuration Database Setup dialog appears, click "Launch" as shown below to open MPLAB® Harmony Configurator plug-in.  
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step6.png)
- 1. If the above dialog window doesn’t appear then MHC can be launched by selecting MPLAB® Harmony 3 Configurator under **Tools -> Embedded**.  
+ 1. If the above dialog window doesn't appear, then MHC can be launched by selecting MPLAB® Harmony 3 Configurator under **Tools -> Embedded**.  
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step7.png)
- 1. MHC can be launched from **Tools -> Embedded -> MPLAB® Harmony 3 Configurator**. The default standalone Harmony configurator would look like this.This is the Standalone Harmony 3 configurator window that shows,
+ 1. The following screen capture shows the Standalone Harmony 3 configurator window. This contains the following views.
       * Available Components
       * Active Components
       * Project Graph
       * Configuration Options
       * Console Window.   
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step9.png)
+ 1. Go to **File -> Save State** and select the appropriate project configuration path to save the current configuration.  
+   ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step8.png)
 
+## Adding Board Support Package to the Project Graph
  1. Depending upon the application needs, necessary components can be added from **Available Components**. Go to **Available Components -> Board Support Packages (BSPs)** and double click 
- on the Board support package for the target board that you are using. Below example shows the BSP for SAME70 Xplained Ultra board.
+ on the target board specific Board Support Package for the target. Below example shows the BSP selection for the SAME70 Xplained Ultra board. 
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step10.png)
      
   Basic components needed for creating a project has been added. The next step would be to configure the components as per application needs.
 
-## Configuring the I/O Pins
-The **BSP** components comes with pre-configured pin details specific to that board. Go to **Tools -> Pin Configuration** to see the configuration of all the pins.   
+## Configure the I/O Pins
+Selecting a **BSP** for a board assigns and configures the IO pins required by the board. Go to **Tools -> Pin Configuration** to see the configuration of all the pins.  
 ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step16.png)
 
-Depending upon the board used, the pins will be configured as given below.
 1. **SAM E70 Xplained Ultra Board: SWITCH, LED1, LED2**.   
 ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step17.png)
 
@@ -96,8 +98,8 @@ Depending upon the board used, the pins will be configured as given below.
 ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step53.png)
 
   
-## Configuring the Clock
-Go to **Tools -> Clock Configuration** to see **Clock Diagram** which shows the complete Clock System of the respective MCU part.
+## Configure the Clock
+Go to **Tools -> Clock Configuration** to view the **Clock Diagram** for the selected MCU part.
 
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step18.png)
 
@@ -107,7 +109,7 @@ The **Clock diagram** has a basic clock enabled in order to run the CPU at reset
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step19.png)
 
 ### SAM D21 Xplained Pro Board
-The USB application would need **48MHz** clock for functioning. Here we will use the **DFLL** in Open Loop mode to generate **48MHz** for CPU and USB Controller. Steps to be followed are as given below:
+   1. The USB application needs a **48MHz** clock for functioning. In this example the **DFLL** will be used in Open Loop mode to generate **48MHz**. The clock configurations to be done are as follows.
 
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step47.png)
    
@@ -119,11 +121,11 @@ The USB application would need **48MHz** clock for functioning. Here we will use
    1. Enable the Peripheral Clock for USB and select the source as **GCLK0** and close the window.
 
 ### SAM E54 Xplained Pro Board
-The USB application would need **48MHz** clock for functioning. Here we will use the **FDPLL0** to generate **96MHz** for the **CPU** and divde it using one of the **GCLK** to generate **48MHz** needed for USB Controller. Steps to be followed are as given below:
+The USB application would need **48MHz** clock for functioning. The **FDPLL0** will be configured to generate **96MHz** for the **CPU** and divide it using one of the **GCLK** generators to generate the **48MHz** clock needed by the USB Controller. Steps to be followed are as given below:
 
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step49.png)
    
-   1. Enable the **XOSC32K** needed as reference for **FDPLL**. Check the boxes and select **CRYSTAL** from the drop box. Now you can see that the output of **XOSC32K** shows **32,768Hz**.
+   1. Enable the **XOSC32K** needed as reference for **FDPLL**. Check the boxes and select **CRYSTAL** from the drop box. The output of **XOSC32K** shows **32,768Hz**.
    1. Enable the **FDPLL0** by selecting the check box.
    1. Select the clock reference for **FDPLL0** as **XOSC32K**.
    1. The output of reference mux shows **32,768Hz**.
@@ -134,9 +136,9 @@ The USB application would need **48MHz** clock for functioning. Here we will use
    1. Verify that **FDPLL0** output gets modifed to **96MHz**.
    1. Select the FDPLL0 as source clock for **GCLK0**.
    1. Verify that Output of GCLK0 and CPU clock shows **96MHz**.
-   1. To generate clock for USB module, we will feed the **Main Clock** to **GCLK0**. Enable the **GCLK Generator 1**.
+   1. To generate clock for USB module, the **Main Clock** will setup as source to **GCLK0**. Enable the **GCLK Generator 1**.
    1. Select **FDPLL0** as its source clock.
-   1. Modify the **Clock Divider** value to **2** adn ensure that **GCLK1** output is **48MHz**.
+   1. Modify the **Clock Divider** value to **2** and ensure that **GCLK1** output is **48MHz**.
    1. Open **Peripheral Clock Configuration**.
    1. Enable the USB Peripheral Clock and select the source as **GCLK1**. 
 
@@ -195,8 +197,9 @@ Go to **Project Graph** and select desired component. All the available configur
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step22.png)
  1. Select the **Merge Strategy** as desired and press **Generate**.
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step23.png)
- 1. You will see a dialog as show below while the MHC is generating the project files.
+ 1. A dialog box (as shown below) showing the progress of the MHC code generation process will appear.
    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step24.png)
+
  1. When the project files are successfully generated, the **Projects** window in **MPLAB® X IDE** will show the project structure with the generated files.
 
       ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step25.png)
@@ -205,12 +208,26 @@ Go to **Project Graph** and select desired component. All the available configur
 
     ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step28.png)
     
- 1. The following message will be see in the **Output** window if the build is successful.
+ 1. If the following warning message is seen, either the XC32 compiler is not installed in the PC or the project is not configured to use it. 
+ 
+    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step29.png)
+    
+ 1. Go to **File -> Project Properties**.
+ 
+    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step30.png)
+    
+ 1. Go to **Configuration -> Compiler Toolchains -> XC32** and select the latest installed version of XC32 compiler. Press **Apply** and then **OK**.
+ 
+    ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step31.png)
+
+ 1. The code is now ready to be compiled. Compile the code and check the Output window. The following message will be seen in the **Output** window if the build is successful.
  
     ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step32.png)
 
-## **Add Application code:**
-Now the basic USB CDC Device project is ready with empty application file. Below steps are to be followed to create a USB CDC Device application.
+
+# Creating a USB CDC Device Application
+
+A basic USB Host MSD project is ready with empty application file. Follow these steps to create a USB CDC Device application.
 
  1. [Registering USB Device Layer Event Handler](https://microchip-mplab-harmony.github.io/usb/00200.html)
  1. [Handling USB Device Layer Events](https://microchip-mplab-harmony.github.io/usb/00211.html)
@@ -218,12 +235,26 @@ Now the basic USB CDC Device project is ready with empty application file. Below
  1. [Scheduling a Read Reqeust to the CDC Function Driver](https://microchip-mplab-harmony.github.io/usb/00192.html)
  1. [Scheduling a Write Reqeust to the CDC Function Driver](https://microchip-mplab-harmony.github.io/usb/00193.html)
 
-After adding the application code, the files **app.c** and **app.h** should look like this:
+The below files implement a complete USB Device CDC application. The **app.c** and **app.h** files generated by MHC can be readily replaced by these files.
 
    * [app.c](files/app.c)
    * [app.h](files/app.h)
 
+# Running the Demonstration
+ This demonstration creates a USB device that enumerates as a serial (COM) port on the host. Do the following to run this demonstration:
+ 1. First compile and program the target device. While compiling, select the appropriate MPLAB X IDE project based on the demonstration board.
+ 1. Attach the device to the host. If the host is a personal computer and this is the first time you have plugged this device into the computer, you may be prompted for a .inf file.
+ ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/found_new_hardware.png)
+ 1. Select the "Install from a list or specific location (Advanced)" option. Specify the <install-dir>/usb/apps/device/cdc_com_port_single/inf directory.
+ ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/cdc_com_port_single figure_1.png)
+ 1. Once the device is successfully installed, open up a terminal program, such as HyperTerminal and select the appropriate COM port. On most machines this will be COM5 or higher. Set the communication properties to 9600 baud, 1 Stop bit and No parity, with Flow Control set to None.
+ 1. The LEDs on the demonstration board will indicate the USB state of the device, as described in the Configuring the Hardware section.
+ 1. Once connected to the device, typing a key in the terminal window will result in the attached device echoing the next letter. Therefore, if the letter 'b' is pressed, the device will echo 'c'.
  
+   **Note:**
+   *Some terminal programs, like HyperTerminal, require users to click the disconnect button before removing the device from the computer. Failing to do so may result in having to close and open the program again to reconnect to the device.*
+
+
 ## **References**
  1. [MPLAB® Harmony Configurator (MHC) User’s Guide](https://www.microchip.com/mplab/mplab-harmony) 
  1. [Create your first peripheral library project](https://github.com/Microchip-MPLAB-Harmony/csp/wiki/Create-your-first-peripheral-library-project)
