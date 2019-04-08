@@ -246,6 +246,7 @@ The below files implement a complete USB Device CDC application. The **app.c** a
  1. Attach the device to the host. If the host is a personal computer and this is the first time you have plugged this device into the computer, you may be prompted for a .inf file.
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/found_new_hardware.png)
  1. Select the "Install from a list or specific location (Advanced)" option. Specify the <install-dir>/usb/apps/device/cdc_com_port_single/inf directory.
+
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/cdc_com_port_single figure_1.png)
  1. Once the device is successfully installed, open up a terminal program, such as HyperTerminal and select the appropriate COM port. On most machines this will be COM5 or higher. Set the communication properties to 9600 baud, 1 Stop bit and No parity, with Flow Control set to None.
  1. The LEDs on the demonstration board will indicate the USB state of the device, as described in the Configuring the Hardware section.
