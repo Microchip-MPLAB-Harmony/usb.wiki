@@ -18,3 +18,4 @@ training materials, and interface reference information.
  - [MPLAB Harmony 3 USB Stack Help](https://microchip-mplab-harmony.github.io/usb)
  - [Create your first USB Device CDC Application](https://github.com/Microchip-MPLAB-Harmony/usb/wiki/Create-your-first-usb-device-cdc-single-application)
  - [Create your first USB Host MSD Application](https://github.com/Microchip-MPLAB-Harmony/usb/wiki/Create-your-first-usb-host-msd-application)
+ - [MPLAB Harmony 2 to Harmony 3 USB Application Migration Guide](https://github.com/Microchip-MPLAB-Harmony/usb/wiki/Usb-application-migration-guide)

@@ -46,20 +46,22 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 4.	Enter the path for the folder where the MPLAB Harmony 3 packages are downloaded, in the Framework Path.
 ![Microchip Technology](images/migration_guide/launch_framework_downloader.png)
 5.	In the *Project Setting dialog window*, fill in the information needed as follows:
-* **Location**: Create a *cdc_com_port_single* folder in the location of your choice
-* **Folder**: Project Folder name i.e. *pic32mz_ef_sk*.
-* **Name**: Project Name i.e. *pic32mz_ef_sk*.
-* **Path**: Selecting the above fields automatically populates the *Path*.
-* Click *Next*.
+    * **Location**: Create a *cdc_com_port_single* folder in the location of your choice
+    * **Folder**: Project Folder name i.e. *pic32mz_ef_sk*.
+    * **Name**: Project Name i.e. *pic32mz_ef_sk*.
+    * **Path**: Selecting the above fields automatically populates the *Path*.
+    * Click *Next*.
+
 ![Microchip Technology](images/migration_guide/project_settings.png)
 6.	Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*. 
 ![Microchip Technology](images/migration_guide/Config_settings.png)
 
-7.	Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
-* csp – Chip Support Package (PLIB – Always selected)
-* core – (Drivers, System Service, OSAL)
-* bsp – Board Support Package 
-* usb – USB Stack 
+7. Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
+    * csp – Chip Support Package (PLIB – Always selected)
+    * core – (Drivers, System Service, OSAL)
+    * bsp – Board Support Package 
+    * usb – USB Stack 
+
 ![Microchip Technology](images/migration_guide/Config_database_setup.png)
 8.	The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
 * Available Components
@@ -67,6 +69,7 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 * Project Graph
 * Configuration Options
 * Console Window.
+
 ![Microchip Technology](images/migration_guide/MHC_Windows.png)
 
 ### Adding Board Support Package to the Project Graph
@@ -133,18 +136,20 @@ When a basic USB Device CDC project is ready with an empty application file, fol
 1)	Copy and paste app.c and app.h files from Harmony v2 cdc_com_port_single project to the following path. 
     * "Your Harmony v3 Application directory"/firmware/src*
 2)	Modify the Harmony v3 header file includes in the app.h file as follows. 
-    *  Change #include "system_config.h" to #include "configuration.h"
-    *  Change #include "system_definitions.h" to #include "definitions.h"
-3)	In app.c file change the attribute APP_MAKE_BUFFER_DMA_READY to CACHE_ALIGN. 
+    *  Change ``` #include "system_config.h" ``` to ``` #include "configuration.h" ```
+    *  Change ``` #include "system_definitions.h" ``` to  ``` #include "definitions.h" ```
+3)	In app.c file change the attribute ``` APP_MAKE_BUFFER_DMA_READY  ``` to ``` CACHE_ALIGN```. 
 4)	In app.c file create new macros as shown below. 
-    *  #define APP_READ_BUFFER_SIZE 512
-    *  #define APP_USB_SWITCH_DEBOUNCE_COUNT_FS 250
-    *  #define APP_USB_SWITCH_DEBOUNCE_COUNT_HS 1000
+
+    ``` #define APP_READ_BUFFER_SIZE 512 ```
+    ``` #define APP_USB_SWITCH_DEBOUNCE_COUNT_FS 250```
+    ``` #define APP_USB_SWITCH_DEBOUNCE_COUNT_HS 1000 ```
+    
 5)	Replace BSP API calls as shown in the following example. 
-    * Replace BSP_LEDOn (APP_USB_LED_1) with LED1_On()  
-    * Replace BSP_LEDOff (APP_USB_LED_1) with LED1_Off()  
-    * BSP_SwitchStateGet (APP_USB_SWITCH_1) with SWITCH1_Get()
-    * Replace BSP_SWITCH_STATE_PRESSED with SWITCH1_STATE_PRESSED
+    * Replace ``` BSP_LEDOn (APP_USB_LED_1) ``` with ``` LED1_On() ```  
+    * Replace ``` BSP_LEDOff (APP_USB_LED_1) ``` with ``` LED1_Off() ``` 
+    * ``` BSP_SwitchStateGet (APP_USB_SWITCH_1) ``` with ``` SWITCH1_Get() ```
+    * Replace ``` BSP_SWITCH_STATE_PRESSED ``` with ``` SWITCH1_STATE_PRESSED ```
 
 Now the Harmony v3 USB Device CDC application is ready and can be programmed for a PIC32MZ EF Starter kit.  
 
