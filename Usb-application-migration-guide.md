@@ -64,11 +64,11 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 
 ![Microchip Technology](images/migration_guide/Config_database_setup.png)
 8.	The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
-* Available Components
-* Active Components
-* Project Graph
-* Configuration Options
-* Console Window.
+    * Available Components
+    * Active Components
+    * Project Graph
+    * Configuration Options
+    * Console Window.
 
 ![Microchip Technology](images/migration_guide/MHC_Windows.png)
 
@@ -142,7 +142,9 @@ When a basic USB Device CDC project is ready with an empty application file, fol
 4)	In app.c file create new macros as shown below. 
 
     ``` #define APP_READ_BUFFER_SIZE 512 ```
+
     ``` #define APP_USB_SWITCH_DEBOUNCE_COUNT_FS 250```
+
     ``` #define APP_USB_SWITCH_DEBOUNCE_COUNT_HS 1000 ```
     
 5)	Replace BSP API calls as shown in the following example. 
