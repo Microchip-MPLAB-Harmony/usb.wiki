@@ -51,21 +51,22 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
     * Click *Next*.
 
 ![Microchip Technology](images/migration_guide/project_settings.png)
-6. Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*. 
-![Microchip Technology](images/migration_guide/Config_settings.png)
-7. Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
-*  csp – Chip Support Package (PLIB – Always selected) 
-*  core – (Drivers, System Service, OSAL)
-*  bsp – Board Support Package 
-*  usb – USB Stack 
+6. Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*.
 
+![alt text](images/migration_guide/Config_settings.png)
+7. Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
+   *  csp – Chip Support Package (PLIB – Always selected) 
+   *  core – (Drivers, System Service, OSAL)
+   *  bsp – Board Support Package 
+   *  usb – USB Stack 
 ![Microchip Technology](images/migration_guide/Config_database_setup.png)
-8.	The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
-* Available Components
-* Active Components
-* Project Graph
-* Configuration Options
-* Console Window.
+
+8. The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
+   * Available Components
+   * Active Components
+   * Project Graph
+   * Configuration Options
+   * Console Window.
 
 ![Microchip Technology](images/migration_guide/MHC_Windows.png)
 
