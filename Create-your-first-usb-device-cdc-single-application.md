@@ -29,7 +29,7 @@ The following development boards can be used to develop USB applications for the
 * [Configuring the Hardware](https://microchip-mplab-harmony.github.io/usb/00011.html)
  
 ## Creating a new project
- Follow these steps to create, generate, build and flash a USB MSD Host application.
+ Follow these steps to create, generate, build and flash a USB CDC Device application.
  1. Open the **MPLAB® X IDE**.
  1. Create a New Project by clicking the New Project icon ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/btn_new_project.png) or by selecting File > **New Project**.
  1. In the New Project window select 32-Bit MPLAB® Harmony 3 Project and click **Next**
@@ -227,7 +227,7 @@ Go to **Project Graph** and select desired component. All the available configur
 
 # Creating a USB CDC Device Application
 
-A basic USB Host MSD project is ready with empty application file. Follow these steps to create a USB CDC Device application.
+A basic USB Device CDC project is ready with empty application file. Follow these steps to create a USB CDC Device application.
 
  1. [Registering USB Device Layer Event Handler](https://microchip-mplab-harmony.github.io/usb/00200.html)
  1. [Handling USB Device Layer Events](https://microchip-mplab-harmony.github.io/usb/00211.html)

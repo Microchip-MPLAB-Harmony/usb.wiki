@@ -58,17 +58,17 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
    *  csp – Chip Support Package (PLIB – Always selected) 
    *  core – (Drivers, System Service, OSAL)
    *  bsp – Board Support Package 
-   *  usb – USB Stack 
-![Microchip Technology](images/migration_guide/Config_database_setup.png)
+   *  usb – USB Stack
 
+   ![Microchip Technology](images/migration_guide/Config_database_setup.png)
 8. The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
-   * Available Components
-   * Active Components
-   * Project Graph
-   * Configuration Options
-   * Console Window.
+   *  Available Components
+   *  Active Components
+   *  Project Graph
+   *  Configuration Options
+   *  Console Window.
 
-![Microchip Technology](images/migration_guide/MHC_Windows.png)
+  ![Microchip Technology](images/migration_guide/MHC_Windows.png)
 
 ## Adding Board Support Package to the Project Graph
 1)	Depending upon the application needs, the necessary components can be added from the Available Components window. Go to *Available Components > Board Support Packages (BSPs)* and double click on the PIC32MZ EF Starter Kit BSP. 
