@@ -41,8 +41,10 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 2.	Create a New Project by clicking the New Project icon ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/btn_new_project.png)   or by selecting *File > New Project*.
 3.	In the New Project window select 32-Bit MPLAB® Harmony 3 Project, and click *Next*.
 ![Microchip Technology](images/migration_guide/open_new_project.png)
+
 4.	Enter the path for the folder where the MPLAB Harmony 3 packages are downloaded, in the Framework Path.
 ![Microchip Technology](images/migration_guide/launch_framework_downloader.png)
+
 5.	In the *Project Setting dialog window*, fill in the information needed as follows:
     * **Location**: Create a *cdc_com_port_single* folder in the location of your choice.
     * **Folder**: Project Folder name i.e. *pic32mz_ef_sk*.
@@ -51,9 +53,11 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
     * Click *Next*.
 
 ![Microchip Technology](images/migration_guide/project_settings.png)
+
 6. Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*.
 
 ![alt text](images/migration_guide/Config_settings.png)
+
 7. Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
    *  csp – Chip Support Package (PLIB – Always selected) 
    *  core – (Drivers, System Service, OSAL)
@@ -61,6 +65,7 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
    *  usb – USB Stack
 
    ![Microchip Technology](images/migration_guide/config_database_setup.png)
+
 8. The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
    *  Available Components
    *  Active Components
