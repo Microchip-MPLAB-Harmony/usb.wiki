@@ -60,7 +60,7 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
    *  bsp – Board Support Package 
    *  usb – USB Stack
 
-   ![Microchip Technology](images/migration_guide/Config_database_setup.png)
+   ![Microchip Technology](images/migration_guide/config_database_setup.png)
 8. The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
    *  Available Components
    *  Active Components
