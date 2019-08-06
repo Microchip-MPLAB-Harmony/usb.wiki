@@ -44,28 +44,28 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 4.	Enter the path for the folder where the MPLAB Harmony 3 packages are downloaded, in the Framework Path.
 ![Microchip Technology](images/migration_guide/launch_framework_downloader.png)
 5.	In the *Project Setting dialog window*, fill in the information needed as follows:
-    * **Location**: Create a *cdc_com_port_single* folder in the location of your choice
+    * **Location**: Create a *cdc_com_port_single* folder in the location of your choice.
     * **Folder**: Project Folder name i.e. *pic32mz_ef_sk*.
     * **Name**: Project Name i.e. *pic32mz_ef_sk*.
     * **Path**: Selecting the above fields automatically populates the *Path*.
     * Click *Next*.
 
 ![Microchip Technology](images/migration_guide/project_settings.png)
-6.	Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*. 
+6. Type the configuration name *pic32mz_ef_sk*. Select *PIC32MZ2048EFH144* as the *Target Device* and click *Finish*. 
 ![Microchip Technology](images/migration_guide/Config_settings.png)
 7. Harmony v3 allows for modular download, allowing users to select only the modules that are needed for their application. Select the following modules:
-    * csp – Chip Support Package (PLIB – Always selected)
-    * core – (Drivers, System Service, OSAL)
-    * bsp – Board Support Package 
-    * usb – USB Stack 
+*  csp – Chip Support Package (PLIB – Always selected) 
+*  core – (Drivers, System Service, OSAL)
+*  bsp – Board Support Package 
+*  usb – USB Stack 
 
 ![Microchip Technology](images/migration_guide/Config_database_setup.png)
 8.	The following figure shows the Standalone Harmony 3 configurator windows. This contains the following windows:
-    * Available Components
-    * Active Components
-    * Project Graph
-    * Configuration Options
-    * Console Window.
+* Available Components
+* Active Components
+* Project Graph
+* Configuration Options
+* Console Window.
 
 ![Microchip Technology](images/migration_guide/MHC_Windows.png)
 
@@ -79,13 +79,14 @@ Once connected to a terminal on the Host computer, there are two ways to run thi
 4)	Open the *Pin Settings* window and view the pins used for LEDs and Switches. There is no action needed on this. 
 ![Microchip Technology](images/migration_guide/pin_settings.png)
 ## Configure the Clock
-1)	To configure the clock, open the Clock Configuration tool from *MHC > Tools > Clock Configuration*
+1.	To configure the clock, open the Clock Configuration tool from *MHC > Tools > Clock Configuration*
 ![Microchip Technology](images/migration_guide/clock_configuration.png)
-2)	Select the following clock settings: 
-* POSCMOD = EC (External Clock)
-* FPLLCK = POSC 
-* UPLLFSEL = FREQ_24MHZ
-* Using Auto Calculate set the desired frequency to 200MHz.
+2.	Select the following clock settings:
+    *  POSCMOD = EC (External Clock)
+    *  FPLLCK = POSC 
+    *  UPLLFSEL = FREQ_24MHZ
+    *  Using Auto Calculate set the desired frequency to 200MHz.
+    
 ![Microchip Technology](images/migration_guide/pic32mz_clock_diagram.png) 
 ## Adding USB Device Components
 1. Add the *CDC Function Driver* component to the Project Graph. Adding the CDC Function Driver to the project automatically adds all dependent components such as, *USB Device Layer*, *USB High Speed Driver* and Harmony v3 *Core* components to the project graph. MHC will request user confirmation before auto adding the dependent components. Go to *Available Components > Library > USB > Device Stack* and double click *CDC Function Driver*. In this tutorial do not use FreeRTOS. 
