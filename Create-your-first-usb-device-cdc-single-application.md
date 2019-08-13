@@ -34,7 +34,6 @@ Following Harmony repos are needed to develop USB applications. CMSIS-FreeRTOS r
 The following development boards can be used to develop USB applications for the respective device families. Instructions in this guide are applicable to any of these developement boards. Hardware settings are board dependant and may vary between boards.
  * [SAME70 Xplained Ultra](https://www.microchip.com/DevelopmentTools/ProductDetails/PartNO/DM320113)
  * [SAMV71 Xplained Ultra](https://www.microchip.com/DevelopmentTools/ProductDetails/PartNO/ATSAMV71-XULT)
- * [SAMA5D2 Xplained Ultra](https://www.microchip.com/Developmenttools/ProductDetails/ATSAMA5D2C-XULT)
  * [SAMD21 Xplained Pro](https://www.microchip.com/DevelopmentTools/ProductDetails/ATSAMD21-XPRO)
  * [SAME54 Xplained Pro](https://www.microchip.com/developmenttools/ProductDetails/ATSAME54-XPRO)
  * [PIC32MZ Embedded Connectivity with FPU (EF) Starter Kit](https://www.microchip.com/Developmenttools/ProductDetails/DM320007)
@@ -77,15 +76,16 @@ The following development boards can be used to develop USB applications for the
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step3.png)
 
  1. In the Configuration Settings dialog window, fill in the desired **Configuration Name** and select the **Target Device**. Use the below table to chose the target device part number based on the development board that is used. In this demo we will be using **ATSAME70Q21B**.   
-      | Target Board                                                          | Jumper Settings   |
-      |-----------------------------------------------------------------------|-------------------|
-      | SAME70 Xplained Ultra                                                 | ATSAME70Q21B      |
-      | SAMV71 Xplained Ultra                                                 | ATSAMV71Q21B      |
-      | SAM D21 Xplained Pro                                                  | ATSAMD21J18A      |
-      | SAM E54 Xplained Pro                                                  | ATSAME54P20A      |
-      | PIC32MZ Embedded Connectivity with FPU (EF) Starter Kit               | PIC32MZ2048EFH144 |
-      | PIC32MZ Embedded Graphics with Stacked DRAM (DA) Starter Kit (Crypto) | PIC32MZ2064DAS169 |   
-      ![Microchip Technology](images/Create-your-first-usb-host-msd-application/create_project_mplabx_device_selection.png)   
+     | Target Board                                                          | Jumper Settings   |
+     |-----------------------------------------------------------------------|-------------------|
+     | SAME70 Xplained Ultra                                                 | ATSAME70Q21B      |
+     | SAMV71 Xplained Ultra                                                 | ATSAMV71Q21B      |
+     | SAM D21 Xplained Pro                                                  | ATSAMD21J18A      |
+     | SAM E54 Xplained Pro                                                  | ATSAME54P20A      |
+     | PIC32MZ Embedded Connectivity with FPU (EF) Starter Kit               | PIC32MZ2048EFH144 |
+     | PIC32MZ Embedded Graphics with Stacked DRAM (DA) Starter Kit (Crypto) | PIC32MZ2064DAS169 |   
+     
+     ![Microchip Technology](images/Create-your-first-usb-host-msd-application/create_project_mplabx_device_selection.png)   
 
  1. The **Window Manager Selection Dialog** will appear when a Harmony 3 project is created for the first time. The **Standalone** or **Native** options are available  for selection depending upon user preference. Selecting **Standalone** option opens the MHC in a seperate window. Selecting **Native** option opens the MHC as a window within the MPLAB® X IDE. In this demonstration, the screenshots shown will pertain to **Standalone** mode.   
  ![Microchip Technology](images/Create-your-first-usb-device-cdc-single-application/new_project_step5.png)  
